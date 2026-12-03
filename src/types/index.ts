@@ -7,6 +7,7 @@ export interface User {
   password: string;
   role: Role;
   department: string;
+  designation: string;
 }
 
 export interface AuthUser {

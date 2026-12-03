@@ -3,7 +3,9 @@ import { app } from "./app";
 import { initializeUsers } from "./data/store";
 
 initializeUsers().then(() => {
-  app.listen(config.port, () => {
-    console.log(`STACKLY HRMS running on port ${config.port}`);
+  const PORT = process.env.PORT || config.port;
+
+  app.listen(Number(PORT), "0.0.0.0", () => {
+    console.log(`STACKLY HRMS running on port ${PORT}`);
   });
 });

@@ -35,6 +35,7 @@ export async function initializeUsers(): Promise<void> {
       plainPassword: config.adminPassword,
       role: "ADMIN" as const,
       department: "Management",
+      designation : "CEO"
     },
     {
       id: 2,
@@ -43,6 +44,7 @@ export async function initializeUsers(): Promise<void> {
       plainPassword: config.hrPassword,
       role: "HR" as const,
       department: "Human Resources",
+      designation : "HR Manager"
     },
     {
       id: 3,
@@ -51,6 +53,35 @@ export async function initializeUsers(): Promise<void> {
       plainPassword: config.employeePassword,
       role: "EMPLOYEE" as const,
       department: "Development",
+      designation : "Software Engineer"
+    },
+
+    {
+      id: 4,
+      name: "HR Manager",
+      email: 'vinayhr@stackly.com',
+      plainPassword: 'Vinay@123',
+      role: "HR" as const,
+      department: "Human Resources",
+      designation : "HR Manager"
+    },
+    {
+      id: 5,
+      name: "Employee User",
+      email: 'shobithaemployee@stackly.com',
+      plainPassword: 'Shobitha@123',
+      role: "EMPLOYEE" as const,
+      department: "Development",
+      designation : "Software Engineer"
+    },
+    {
+      id: 6,
+      name: "Employee User",
+      email: 'johnemployee@stackly.com',
+      plainPassword: 'John@123',
+      role: "EMPLOYEE" as const,
+      department: "Development",
+      designation : "Software Engineer"
     },
   ];
 
@@ -62,6 +93,7 @@ export async function initializeUsers(): Promise<void> {
       password: await bcrypt.hash(user.plainPassword, 10),
       role: user.role,
       department: user.department,
+      designation: user.designation,
     });
   }
 }

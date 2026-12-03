@@ -39,6 +39,7 @@ router.post(
       password: await bcrypt.hash(password, 10),
       role: "EMPLOYEE",
       department,
+      designation: req.body.designation || "Employee",
     };
 
     users.push(newUser);
